@@ -1,4 +1,5 @@
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from db.models import IST, Remainder, User
 from db.database import session
@@ -11,6 +12,11 @@ BREVO_API_KEY = os.getenv("BREVO_API_KEY")
 BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL")
 BREVO_URL = os.getenv("BREVO_URL")
 
+IST = ZoneInfo("Asia/Kolkata")
+def to_local_time(dt: datetime) -> datetime:
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=IST)
+    return dt.astimezone(IST)
 def send_remainder(remainder_id:int, notification_type:str):
     
     with session() as db:
@@ -50,7 +56,7 @@ def send_remainder(remainder_id:int, notification_type:str):
     
     
 def build_email_body(remainder: Remainder, notification_type: str):
-    time_str = remainder.remainder_time.strftime('%d %B %Y at %I:%M %p')
+    time_str = to_local_time(remainder.remainder_time).strftime('%d %B %Y at %I:%M %p')
     if notification_type == "before_1_day":
         label = "Reminder — 1 Day Remaining"
         

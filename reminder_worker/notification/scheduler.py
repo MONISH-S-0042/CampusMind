@@ -27,7 +27,6 @@ def is_past_date(date):
     return to_local_time(date) <= datetime.now(IST)
 db_url = os.environ["DATABASE_URL"]
 
-IST = ZoneInfo("Asia/Kolkata")
 
 jobstores = {
     "default":SQLAlchemyJobStore(url=db_url)
