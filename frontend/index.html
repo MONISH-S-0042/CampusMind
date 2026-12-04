@@ -1082,7 +1082,7 @@
         const existingEmpty = document.querySelector(".empty-state");
         if (existingEmpty) existingEmpty.remove();
 
-        renderBubble("User", text);
+        renderBubble("User", text, new Date().toISOString());
         textarea.value = "";
         textarea.style.height = "auto";
         scrollToBottom();
@@ -1099,17 +1099,17 @@
           removeTypingBubble();
 
           if (res && res.response) {
-            await renderBubbleAnimated("AI", res.response);
+            await renderBubbleAnimated("AI", res.response, new Date().toISOString());
           } else if (res && res.message) {
-            await renderBubbleAnimated("system", res.message);
+            await renderBubbleAnimated("system", res.message, new Date().toISOString());
           } else {
-            await renderBubbleAnimated("system", "No response received. Please try again.");
+            await renderBubbleAnimated("system", "No response received. Please try again.", new Date().toISOString());
           }
           scrollToBottom();
         } catch (err) {
           removeTypingBubble();
           if (err.unauthorized) { goToAuth(); return; }
-          await renderBubbleAnimated("system", "Couldn't reach the server. Please try again.");
+          await renderBubbleAnimated("system", "Couldn't reach the server. Please try again.", new Date().toISOString());
           scrollToBottom();
         } finally {
           $("sendBtn").disabled = false;
