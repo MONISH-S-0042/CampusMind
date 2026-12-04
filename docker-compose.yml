@@ -10,11 +10,12 @@ services:
     image: campus_mind-backend   # name given to the built image
     env_file: ./backend/.env     # load all variables from this file
     environment:
-      NOTIFICATION_SERVICE_URL: http://scheduler:9000   # overrides the .env value
+      NOTIFICATION_SERVICE_URL: http://scheduler:9000
+      FORWARDED_ALLOW_IPS: "*"
     volumes:
       - hf_models:/models        # same as -v hf_models:/models
     ports:
-      - "8000:8000"              # HOST:CONTAINER, same as -p 8000:8000
+      - "127.0.0.1:8000:8000"              # HOST:CONTAINER, same as -p 8000:8000
     depends_on:
       - scheduler                # start the scheduler first
     restart: unless-stopped      # restart after crashes and reboots
@@ -27,6 +28,23 @@ services:
     restart: unless-stopped
     logging: *logging            # note: no "ports:" on purpose
 
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./frontend:/srv:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+    restart: unless-stopped
+    logging: *logging
+
 volumes:
   hf_models:
-    name: hf_models              # use the existing volume with that exact name
+    name: hf_models
+  caddy_data:
+  caddy_config:

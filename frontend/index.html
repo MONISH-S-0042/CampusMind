@@ -579,7 +579,7 @@
     (() => {
       // ============ CONFIGURE THIS ============
       // Point this at wherever your FastAPI backend actually runs.
-      const API_BASE = "http://localhost:8000";
+      const API_BASE = ["localhost", "127.0.0.1"].includes(location.hostname) ? "http://localhost:8000": "";
       // The GET route that starts the Google flow (your `/login` route that calls
       // oauth.google.authorize_redirect). Adjust if your router prefix differs.
       const GOOGLE_LOGIN_PATH = "/api/auth/login";
