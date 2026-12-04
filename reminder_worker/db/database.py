@@ -1,13 +1,24 @@
 import os
+from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from dotenv import load_dotenv
-load_dotenv()
-db_url = os.environ["DATABASE_URL"]
-engine=create_engine(db_url)
-session = sessionmaker(autoflush=False,bind=engine)
 
-#This is not put in asynccontextmanager like Postgressaver, because this will open/close a connection for each request, but that state connection is opened only once
+load_dotenv()
+
+db_url = os.getenv("DATABASE_URL", "postgresql://postgres:root@localhost:5432/campusmind")
+
+engine = create_engine(
+    db_url,
+    pool_pre_ping=True,
+    pool_recycle=300,
+    pool_size=5,
+    max_overflow=2,
+    pool_timeout=30
+)
+
+session = sessionmaker(autoflush=False, bind=engine)
+
 def get_db():
     with session() as db:
         yield db
