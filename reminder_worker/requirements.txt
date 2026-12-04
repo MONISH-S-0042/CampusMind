@@ -1,0 +1,11 @@
+fastapi
+python-dotenv
+sqlalchemy
+requests
+pydantic
+apscheduler
+uvicorn
+psycopg2-binary
+psycopg
+psycopg[binary]
+apscheduler
