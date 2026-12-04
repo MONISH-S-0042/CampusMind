@@ -34,6 +34,7 @@ async def lifespan(app: FastAPI):
         max_size=5,
         max_idle=240,
         max_lifetime=1800,
+        check=ConnectionPool.check_connection,
         kwargs={
             "autocommit": True,
             "prepare_threshold": 0,
