@@ -1,0 +1,32 @@
+x-logging: &logging              # a reusable block, named "logging"
+  driver: json-file
+  options:
+    max-size: "10m"              # each log file is capped at 10 MB
+    max-file: "3"                # keep at most 3 files
+
+services:
+  backend:
+    build: ./backend             # build from the Dockerfile in this folder
+    image: campus_mind-backend   # name given to the built image
+    env_file: ./backend/.env     # load all variables from this file
+    environment:
+      NOTIFICATION_SERVICE_URL: http://scheduler:9000   # overrides the .env value
+    volumes:
+      - hf_models:/models        # same as -v hf_models:/models
+    ports:
+      - "8000:8000"              # HOST:CONTAINER, same as -p 8000:8000
+    depends_on:
+      - scheduler                # start the scheduler first
+    restart: unless-stopped      # restart after crashes and reboots
+    logging: *logging            # reuse the block defined at the top
+
+  scheduler:
+    build: ./reminder_worker
+    image: campus_mind-reminder_service
+    env_file: ./reminder_worker/.env
+    restart: unless-stopped
+    logging: *logging            # note: no "ports:" on purpose
+
+volumes:
+  hf_models:
+    name: hf_models              # use the existing volume with that exact name
