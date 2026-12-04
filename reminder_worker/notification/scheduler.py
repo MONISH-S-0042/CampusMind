@@ -29,7 +29,12 @@ db_url = os.environ["DATABASE_URL"]
 
 
 jobstores = {
-    "default":SQLAlchemyJobStore(url=db_url)
+    "default":SQLAlchemyJobStore(
+        url=db_url, 
+        engine_options={
+            "pool_pre_ping": True,
+            "pool_recycle": 300,
+        })
 }
 
 scheduler = BackgroundScheduler(

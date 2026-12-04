@@ -1,6 +1,23 @@
+# Secrets
 .env
-.git
-__pycache__
-*.pyc
+.env.*
+**/.env
+**/.env.*
+
+# Python junk
+**/__pycache__
+**/*.pyc
+**/*.pyo
+
+# Environments and tooling
 venv/
 .venv/
+.git
+.gitignore
+.vscode/
+.idea/
+.pytest_cache/
+
+# Docker files themselves (not needed inside the image)
+Dockerfile
+.dockerignore
