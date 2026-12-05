@@ -7,5 +7,5 @@ apscheduler
 uvicorn
 psycopg2-binary
 psycopg
-psycopg[binary]
+psycopg[binary,pool]
 apscheduler
