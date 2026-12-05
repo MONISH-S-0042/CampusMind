@@ -38,8 +38,12 @@ jobstores = {
 }
 
 scheduler = BackgroundScheduler(
-    jobstores = jobstores,
-    timezone = IST
+    jobstores=jobstores,
+    timezone=IST,
+    job_defaults={
+        "misfire_grace_time": 600,   # still run if up to 10 minutes late
+        "coalesce": True,            # if several runs were missed, run once
+    },
 )
 router = APIRouter()
 def start_scheduler():
